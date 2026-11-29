@@ -1,0 +1,23 @@
+openapi: 3.1.0
+info:
+  title: DevRadar API
+  version: 1.0.0
+  description: Versioned API contract for DevRadar 2.0.
+servers:
+  - url: http://localhost:8080/api/v1
+paths:
+  /health:
+    get:
+      summary: API health probe
+      operationId: getHealth
+      responses:
+        "200":
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: UP }
+                  service: { type: string, example: devradar-api }
+                required: [status, service]
