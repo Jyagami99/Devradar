@@ -1,10 +1,11 @@
 provider "aws" {
   region = var.aws_region
+
   default_tags {
     tags = {
-      Project = "devradar"
       Environment = "staging"
-      ManagedBy = "terraform"
+      ManagedBy   = "terraform"
+      Project     = "devradar"
     }
   }
 }
