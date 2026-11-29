@@ -1,0 +1,24 @@
+name: Terraform validate
+
+on:
+  pull_request:
+    paths: ["infrastructure/terraform/**", ".github/workflows/terraform-validate.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - name: Format check
+        run: terraform fmt -check -recursive infrastructure/terraform
+      - name: Validate staging
+        working-directory: infrastructure/terraform/environments/staging
+        run: |
+          terraform init -backend=false
+          terraform validate
